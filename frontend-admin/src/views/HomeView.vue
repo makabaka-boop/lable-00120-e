@@ -194,6 +194,7 @@ const fetchData = async () => {
     // 待处理订单（最近5条）
     recentOrders.value = orders
       .filter((o: any) => o.status === 'pending')
+      .sort((a: any, b: any) => new Date(b.order_date).getTime() - new Date(a.order_date).getTime())
       .slice(0, 5)
     
     // 产品类型分布

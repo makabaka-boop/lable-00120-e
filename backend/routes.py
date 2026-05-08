@@ -148,7 +148,9 @@ def update_order(order_id):
         order.length = data['length']
     if 'status' in data:
         order.status = data['status']
-    
+    if 'quantity_per_roll' in data:
+        order.quantity_per_roll = data['quantity_per_roll']
+
     db.session.commit()
     logger.info(f'Order updated: {order_id}')
     return api_response(order.to_dict(), '订单更新成功')
@@ -392,7 +394,7 @@ def generate_slitting_scheme(plan_id):
 @login_required
 @handle_exceptions
 def get_slitting_scheme(plan_id):
-    scheme = SlittingScheme.query.filter_by(plan_id=plan_id).first()
+    scheme = SlittingScheme.query.filter_by(plan_id=plan_id).order_by(SlittingScheme.created_at.desc()).first()
     if not scheme:
         return error_response(ErrorCode.SCHEME_NOT_FOUND, http_status=404)
     

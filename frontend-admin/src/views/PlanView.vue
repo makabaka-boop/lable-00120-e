@@ -320,12 +320,8 @@ const savePlan = async () => {
       const updateData: any = {
         machine_id: manualPlan.value.machine_id,
         total_output: manualPlan.value.total_output,
-        status: manualPlan.value.status
-      }
-      
-      // 如果选择了订单，更新关联
-      if (selectedOrderIds.value.length > 0) {
-        updateData.order_ids = selectedOrderIds.value
+        status: manualPlan.value.status,
+        order_ids: selectedOrderIds.value
       }
       
       await axiosInstance.put(`/plans/${editingPlanId.value}`, updateData)
