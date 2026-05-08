@@ -1,0 +1,10 @@
+__pycache__
+*.pyc
+*.pyo
+venv
+.git
+.gitignore
+*.md
+instance
+.vscode
+.idea
