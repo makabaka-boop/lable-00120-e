@@ -191,9 +191,10 @@ const fetchData = async () => {
       totalCapacity: activeMachines.reduce((sum: number, m: any) => sum + m.daily_capacity, 0)
     }
     
-    // 待处理订单（最近5条）
+    // 待处理订单（最近5条）- 按创建时间倒序
     recentOrders.value = orders
       .filter((o: any) => o.status === 'pending')
+      .sort((a: any, b: any) => new Date(b.order_date).getTime() - new Date(a.order_date).getTime())
       .slice(0, 5)
     
     // 产品类型分布

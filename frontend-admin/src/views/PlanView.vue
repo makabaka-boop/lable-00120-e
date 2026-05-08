@@ -323,10 +323,7 @@ const savePlan = async () => {
         status: manualPlan.value.status
       }
       
-      // 如果选择了订单，更新关联
-      if (selectedOrderIds.value.length > 0) {
-        updateData.order_ids = selectedOrderIds.value
-      }
+      updateData.order_ids = selectedOrderIds.value
       
       await axiosInstance.put(`/plans/${editingPlanId.value}`, updateData)
       ElMessage.success('计划更新成功')
